@@ -1,0 +1,21 @@
+idf_component_register(
+    SRCS
+        "api.c"
+        "config_portal.c"
+        "dns_server.c"
+        "webserver.c"
+        "websocket.c"
+        "wifi_manager.c"
+        "wifi.c"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        esp_http_server
+        esp_wifi
+        esp_netif
+        nvs_flash
+        esp_event
+        driver
+        control
+        relay
+)

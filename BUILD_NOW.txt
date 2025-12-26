@@ -1,0 +1,46 @@
+========================================
+ESP32 Aquaponics - BUILD INSTRUCTIONS
+========================================
+
+ESP-IDF is installed at: C:\esp\esp-idf
+Version: 5.1
+
+TO BUILD THE FIRMWARE:
+
+1. Open "ESP-IDF 5.1 CMD" from Windows Start Menu
+   (Search for "ESP-IDF" in Start Menu)
+
+2. In the ESP-IDF Command Prompt window, run:
+   
+   cd C:\Users\Donfrass\Desktop\aquaponics
+   idf.py build
+
+3. Wait for build to complete (may take 2-5 minutes)
+
+4. After successful build, binary files will be in:
+   - build\aquaponics.bin
+   - build\bootloader\bootloader.bin
+   - build\partition_table\partition-table.bin
+
+========================================
+WHY THIS IS NEEDED:
+========================================
+
+The ESP-IDF build system requires a properly configured
+Python environment with all dependencies. The ESP-IDF
+Command Prompt sets up this environment automatically.
+
+The automated build scripts cannot fully replicate this
+environment due to Python dependency checks.
+
+========================================
+ALTERNATIVE: Use Visual Studio Code
+========================================
+
+1. Install "ESP-IDF" extension in VS Code
+2. Open the project folder
+3. Press Ctrl+Shift+P
+4. Type: "ESP-IDF: Build your project"
+
+========================================
+

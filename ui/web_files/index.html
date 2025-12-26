@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aquaponics Control System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌱 Aquaponics Control System</h1>
+            <div class="status-indicator">
+                <span id="connection-status" class="status-badge offline">Offline</span>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <!-- Sensor Readings -->
+            <section class="sensors">
+                <h2>Sensor Readings</h2>
+                <div class="sensor-grid">
+                    <div class="sensor-card">
+                        <div class="sensor-icon">🌡️</div>
+                        <div class="sensor-label">Water Temperature</div>
+                        <div class="sensor-value" id="water-temp">--</div>
+                        <div class="sensor-unit">°C</div>
+                    </div>
+                    <div class="sensor-card">
+                        <div class="sensor-icon">🧪</div>
+                        <div class="sensor-label">pH Level</div>
+                        <div class="sensor-value" id="ph-value">--</div>
+                        <div class="sensor-unit">pH</div>
+                    </div>
+                    <div class="sensor-card">
+                        <div class="sensor-icon">💧</div>
+                        <div class="sensor-label">TDS</div>
+                        <div class="sensor-value" id="tds-value">--</div>
+                        <div class="sensor-unit">ppm</div>
+                    </div>
+                    <div class="sensor-card">
+                        <div class="sensor-icon">🌊</div>
+                        <div class="sensor-label">Turbidity</div>
+                        <div class="sensor-value" id="turbidity-value">--</div>
+                        <div class="sensor-unit">NTU</div>
+                    </div>
+                    <div class="sensor-card">
+                        <div class="sensor-icon">🫧</div>
+                        <div class="sensor-label">Dissolved Oxygen</div>
+                        <div class="sensor-value" id="do-value">--</div>
+                        <div class="sensor-unit">mg/L</div>
+                    </div>
+                    <div class="sensor-card">
+                        <div class="sensor-icon">⚡</div>
+                        <div class="sensor-label">EC</div>
+                        <div class="sensor-value" id="ec-value">--</div>
+                        <div class="sensor-unit">µS/cm</div>
+                    </div>
+                    <div class="sensor-card">
+                        <div class="sensor-icon">📏</div>
+                        <div class="sensor-label">Water Level</div>
+                        <div class="sensor-value" id="water-level">--</div>
+                        <div class="sensor-unit">cm</div>
+                    </div>
+                    <div class="sensor-card">
+                        <div class="sensor-icon">🌡️</div>
+                        <div class="sensor-label">Air Temperature</div>
+                        <div class="sensor-value" id="air-temp">--</div>
+                        <div class="sensor-unit">°C</div>
+                    </div>
+                    <div class="sensor-card">
+                        <div class="sensor-icon">💨</div>
+                        <div class="sensor-label">Air Humidity</div>
+                        <div class="sensor-value" id="air-humidity">--</div>
+                        <div class="sensor-unit">%</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Actuator Control -->
+            <section class="actuators">
+                <h2>Actuator Control</h2>
+                <div class="actuator-grid">
+                    <div class="actuator-card">
+                        <div class="actuator-label">Water Pump</div>
+                        <div class="actuator-status" id="pump-status">OFF</div>
+                        <button class="control-btn" id="pump-btn" onclick="toggleRelay('pump')">Toggle</button>
+                    </div>
+                    <div class="actuator-card">
+                        <div class="actuator-label">Air Pump</div>
+                        <div class="actuator-status" id="air-status">OFF</div>
+                        <button class="control-btn" id="air-btn" onclick="toggleRelay('air')">Toggle</button>
+                    </div>
+                    <div class="actuator-card">
+                        <div class="actuator-label">Grow Light</div>
+                        <div class="actuator-status" id="light-status">OFF</div>
+                        <button class="control-btn" id="light-btn" onclick="toggleRelay('light')">Toggle</button>
+                    </div>
+                    <div class="actuator-card">
+                        <div class="actuator-label">Heater</div>
+                        <div class="actuator-status" id="heater-status">OFF</div>
+                        <button class="control-btn" id="heater-btn" onclick="toggleRelay('heater')">Toggle</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- System Status -->
+            <section class="system-status">
+                <h2>System Status</h2>
+                <div class="status-info">
+                    <div class="info-item">
+                        <span class="info-label">Uptime:</span>
+                        <span class="info-value" id="uptime">--</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Failsafe:</span>
+                        <span class="info-value" id="failsafe-status">Inactive</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Sensors:</span>
+                        <span class="info-value" id="sensor-status">Valid</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
